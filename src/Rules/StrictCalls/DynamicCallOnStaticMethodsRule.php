@@ -54,6 +54,11 @@ class DynamicCallOnStaticMethodsRule implements Rule
 		$methodReflection = $type->getMethod($name, $scope);
 		if ($methodReflection->isStatic()) {
 			$prototype = $methodReflection->getPrototype();
+			// A mixin's instance method can also be exposed through __callStatic.
+			if (!$prototype->isStatic() && $type->hasMethod('__call')->yes()) {
+				return [];
+			}
+
 			if (in_array($prototype->getDeclaringClass()->getName(), [
 				TypeInferenceTestCase::class,
 				PHPStanTestCase::class,

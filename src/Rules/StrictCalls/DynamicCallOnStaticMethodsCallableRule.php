@@ -50,6 +50,11 @@ class DynamicCallOnStaticMethodsCallableRule implements Rule
 
 		$methodReflection = $type->getMethod($name, $scope);
 		if ($methodReflection->isStatic()) {
+			// A mixin's instance method can also be exposed through __callStatic.
+			if (!$methodReflection->getPrototype()->isStatic() && $type->hasMethod('__call')->yes()) {
+				return [];
+			}
+
 			return [
 				RuleErrorBuilder::message(sprintf(
 					'Dynamic call to static method %s::%s().',
