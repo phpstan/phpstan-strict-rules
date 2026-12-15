@@ -40,7 +40,7 @@ class ClosureUsesThisRule implements Rule
 			if (!$varType instanceof ThisType) {
 				continue;
 			}
-			if (!$scope->hasVariableType('this')->yes() || !$varType->equals($scope->getVariableType('this'))) {
+			if (!$varType->equals($scope->getType(new Node\Expr\Variable('this')))) {
 				continue;
 			}
 
