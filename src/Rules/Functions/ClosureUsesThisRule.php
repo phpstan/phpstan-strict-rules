@@ -40,6 +40,9 @@ class ClosureUsesThisRule implements Rule
 			if (!$varType instanceof ThisType) {
 				continue;
 			}
+			if (!$varType->equals($scope->getType(new Node\Expr\Variable('this')))) {
+				continue;
+			}
 
 			$messages[] = RuleErrorBuilder::message(sprintf('Anonymous function uses $this assigned to variable $%s. Use $this directly in the function body.', $closureUse->var->name))
 				->line($closureUse->getStartLine())
