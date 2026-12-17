@@ -59,3 +59,28 @@ class FooTest extends \PHPStan\Testing\TypeInferenceTestCase
 	}
 
 }
+
+/** @mixin ClassWithStaticMethod */
+class StaticProxy
+{
+
+	public static function __callStatic(string $name, array $arguments)
+	{
+	}
+
+}
+
+class Proxy extends StaticProxy
+{
+
+	public function __call(string $name, array $arguments)
+	{
+	}
+
+}
+
+function (Proxy $proxy, StaticProxy $staticProxy) {
+	$proxy->bar();
+	$proxy->foo();
+	$staticProxy->bar();
+};

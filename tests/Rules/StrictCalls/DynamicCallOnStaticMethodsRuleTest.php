@@ -36,6 +36,14 @@ class DynamicCallOnStaticMethodsRuleTest extends RuleTestCase
 				'Dynamic call to static method StrictCalls\ClassUsingTrait::foo().',
 				46,
 			],
+			[
+				'Dynamic call to static method StrictCalls\ClassWithStaticMethod::foo().',
+				84,
+			],
+			[
+				'Dynamic call to static method StrictCalls\ClassWithStaticMethod::bar().',
+				85,
+			],
 		]);
 	}
 
