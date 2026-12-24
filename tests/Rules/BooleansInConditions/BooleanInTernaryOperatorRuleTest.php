@@ -31,4 +31,14 @@ class BooleanInTernaryOperatorRuleTest extends RuleTestCase
 		]);
 	}
 
+	public function testFix(): void
+	{
+		$this->fix(__DIR__ . '/data/ternary-fixable.php', __DIR__ . '/data/ternary-fixable.php.fixed');
+	}
+
+	public function testFixNullsafe(): void
+	{
+		$this->fix(__DIR__ . '/data/ternary-fixable-nullsafe.php', __DIR__ . '/data/ternary-fixable-nullsafe.php.fixed');
+	}
+
 }
